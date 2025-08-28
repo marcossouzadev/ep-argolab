@@ -3,12 +3,30 @@ kind: Pod
 metadata:
   creationTimestamp: null
   labels:
-    run: busybox
-  name: busybox
+    run: alpine
+  name: alpine
 spec:
   containers:
-  - image: busybox
-    name: busybox
+  - image: alpine
+    name: alpine
     resources: {}
   dnsPolicy: ClusterFirst
   restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    app: busybox
+  name: busybox
+  namespace: lab
+spec:
+  ports:
+  - name: alpine-svc
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: busybox
+  type: ClusterIP
